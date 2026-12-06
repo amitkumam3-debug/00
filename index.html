@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RX11 • BR Rank Glory Control</title>
+<style>
+:root{--bg:#070914;--card:#101426;--card2:#151a30;--text:#f6f7fb;--muted:#9299b7;--a:#7c5cff;--b:#00d4ff;--c:#ff3d81;--ok:#23e6a8;--warn:#ffd166;--line:#252b45}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--text);background:
+radial-gradient(circle at 10% 0%,#312066 0,transparent 28%),radial-gradient(circle at 90% 10%,#073b55 0,transparent 26%),linear-gradient(135deg,#070914,#0b1020 55%,#080a13);min-height:100vh}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(18px);background:#070914c9;border-bottom:1px solid #ffffff12}
+.nav{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-weight:900;box-shadow:0 0 30px #7c5cff55}
+.brand b{font-size:18px}.brand small{display:block;color:var(--muted)}
+.badge{padding:7px 11px;border:1px solid #ffffff18;border-radius:999px;color:#b9f9e6;background:#23e6a812;font-size:12px}
+main{max-width:1200px;margin:auto;padding:26px 20px 60px}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:18px;margin-bottom:18px}
+.panel{background:linear-gradient(145deg,#12172bdf,#0d1121ee);border:1px solid #ffffff12;border-radius:24px;box-shadow:0 20px 60px #0005}
+.hero-main{padding:28px;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-110px;top:-130px;background:#00d4ff20;filter:blur(10px)}
+h1{font-size:clamp(28px,5vw,52px);line-height:1;margin:0 0 12px;letter-spacing:-2px}.grad{background:linear-gradient(90deg,#fff,#9bdfff 45%,#bca7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:680px;margin:0 0 22px;line-height:1.6}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:13px;padding:12px 16px;color:white;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--a),#5a41df);box-shadow:0 8px 25px #7c5cff33}.btn.alt{background:#ffffff0b;border:1px solid #ffffff15;box-shadow:none}.btn.danger{background:#ff3d8120;border:1px solid #ff3d8155;color:#ff91b6}
+.status-card{padding:22px;display:flex;flex-direction:column;justify-content:space-between}.live{display:flex;align-items:center;gap:8px;color:#a8ffdd;font-weight:800}.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 15px var(--ok)}.big{font-size:34px;font-weight:900;margin-top:14px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat{padding:19px}.stat .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.stat .value{font-size:30px;font-weight:900;margin-top:8px}.accent{height:4px;border-radius:10px;margin-top:15px;background:linear-gradient(90deg,var(--a),var(--b),var(--c))}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.section{padding:20px}.section h2{margin:0 0 15px;font-size:18px}.form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.input,.select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #ffffff14;background:#080c19;color:white;outline:none}.input:focus{border-color:#7c5cff88;box-shadow:0 0 0 3px #7c5cff15}.full{grid-column:1/-1}
+.accounts{display:flex;flex-direction:column;gap:10px;max-height:370px;overflow:auto}.account{padding:13px;border:1px solid #ffffff10;background:#ffffff05;border-radius:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.account b{font-size:14px}.account small{color:var(--muted);display:block;margin-top:4px}.pill{font-size:11px;padding:5px 8px;border-radius:999px;background:#23e6a815;color:#7ff6cd;border:1px solid #23e6a833}.pill.off{background:#ff3d8115;color:#ff91b6;border-color:#ff3d8133}
+.full-output{grid-column:1/-1}.logs{background:#050710;border-radius:15px;border:1px solid #ffffff0d;padding:12px;height:320px;overflow:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.log{padding:5px 0;border-bottom:1px dashed #ffffff0b;color:#b8bfd8}.log:last-child{border:0}.time{color:#7c8aa9;margin-right:8px}
+.progress{margin-top:14px;background:#070a14;border-radius:12px;padding:12px;border:1px solid #ffffff0c}.bar{height:8px;background:#1d2340;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:.35s}.notice{margin-top:12px;padding:11px 13px;border-radius:12px;background:#ffd16612;border:1px solid #ffd16625;color:#ffe7a4;font-size:13px}
+footer{text-align:center;color:#69718d;font-size:12px;padding:20px}
+@media(max-width:850px){.hero,.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){main{padding:18px 12px 40px}.nav{padding:12px}.grid{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.full{grid-column:auto}.hero-main,.status-card,.section{padding:18px}h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="brand"><div class="logo">RX</div><div><b>RX11 CONTROL</b><small>BR Rank Glory • OB55</small></div></div>
+<div class="badge" id="connection">● Checking server…</div>
+</div></header>
+<main>
+<section class="hero">
+<div class="panel hero-main"><h1><span class="grad">Battle Royale</span><br>Control Center</h1>
+<p>A colorful responsive dashboard for your existing AIOHTTP backend. Monitor accounts, matches, glory, progress and server logs from one place.</p>
+<div class="actions"><button class="btn" onclick="refreshAll()">↻ Refresh</button><button class="btn alt" onclick="clearLogs()">Clear logs</button></div></div>
+<div class="panel status-card"><div><div class="live"><span class="dot"></span><span id="serverState">SERVER ONLINE</span></div><div class="big" id="uptime">—</div><div class="muted">server uptime</div></div><div class="muted" id="lastUpdate">Waiting for first sync…</div></div>
+</section>
+
+<section class="grid">
+<div class="panel stat"><div class="label">Accounts</div><div class="value" id="accounts">0</div><div class="accent"></div></div>
+<div class="panel stat"><div class="label">Online</div><div class="value" id="online">0</div><div class="accent"></div></div>
+<div class="panel stat"><div class="label">Matches</div><div class="value" id="matches">0</div><div class="accent"></div></div>
+<div class="panel stat"><div class="label">Glory</div><div class="value" id="glory">0</div><div class="accent"></div></div>
+</section>
+
+<section class="layout">
+<div class="panel section">
+<h2>⚙️ Team setup</h2>
+<div class="form">
+<select class="select" id="region"><option>IND</option><option>BD</option><option>ME</option><option>ID</option><option>VN</option><option>TH</option><option>PK</option><option>SG</option><option>US</option></select>
+<input class="input" id="clan" placeholder="Clan ID (optional)" value="3101807266">
+<select class="select" id="count"><option value="4">EVO_ Package • 4 Bots</option><option value="8">EVO_ Package • 8 Bots</option></select>
+<button class="btn" onclick="createTeam()">Create team</button>
+</div>
+<div class="progress"><div style="display:flex;justify-content:space-between;gap:10px"><div class="muted" id="progressText">No creation task running.</div><b id="progressPct">0%</b></div><div class="bar"><i id="progressBar"></i></div></div>
+<div class="notice">Tip: keep this page open while the backend is running on port 20000.</div>
+</div>
+
+<div class="panel section">
+<h2>👥 Accounts</h2>
+<div class="accounts" id="accountList"><div class="muted">Loading…</div></div>
+</div>
+
+<div class="panel section">
+<h2>📜 Live logs</h2>
+<div class="logs" id="logs"><div class="muted">Waiting for logs…</div></div>
+</div>
+
+<div class="panel section full-output">
+<h2>🖥️ Output Console <button class="btn alt" style="float:right;padding:7px 10px" onclick="printOutput()">Print Output</button></h2>
+<pre class="logs" id="output" style="height:260px;white-space:pre-wrap">Waiting for backend output…</pre>
+</div>
+
+<div class="panel section">
+<h2>📊 Performance</h2>
+<div class="stat" style="padding:0;background:transparent;border:0"><div class="label">Matches / hour</div><div class="value" id="mph">0</div></div>
+<div class="stat" style="padding:12px 0 0;background:transparent;border:0"><div class="label">EXP / hour</div><div class="value" id="eph">0</div></div>
+</div>
+</section>
+</main>
+<footer>RX11 • Local control interface • Uses the existing /api endpoints</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString();
+function duration(sec){sec=Math.max(0,Number(sec||0));let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return `${h}h ${m}m ${s}s`;}
+async function api(url,opt={}){const r=await fetch(url,opt);if(!r.ok)throw new Error(`${r.status} ${r.statusText}`);return r.json();}
+function setConnection(ok){$('connection').textContent=ok?'● Server connected':'● Server unavailable';$('connection').style.color=ok?'#a8ffdd':'#ff91b6';}
+function renderAccounts(list=[]){$('accountList').innerHTML=list.length?list.map(a=>{let uid=a.uid||a.account_id||a.auth_uid||'Unknown',name=a.nickname||a.name||'Unnamed';let online=!a.is_paused&&/ONLINE|IN_MATCH|SEARCHING|IN_TEAM|JOINING|CONNECTING/i.test(a.status||'');return `<div class="account"><div><b>${esc(name)}</b><small>UID: ${esc(uid)} · ${esc(a.status||'IDLE')}</small></div><span class="pill ${online?'':'off'}">${online?'ONLINE':'OFFLINE'}</span></div>`}).join(''):'<div class="muted">No accounts loaded.</div>';}
+function renderLogs(list=[]){$('logs').innerHTML=list.length?list.slice().reverse().map(x=>`<div class="log">${esc(String(x))}</div>`).join(''):'<div class="muted">No logs yet.</div>'; }
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function refreshAll(){try{let d=await api('/api/stats');setConnection(true);$('serverState').textContent='SERVER ONLINE';$('uptime').textContent=duration(d.uptime);$('accounts').textContent=fmt(d.total_accounts);$('online').textContent=fmt(d.total_online);$('matches').textContent=fmt(d.total_matches_started??d.total_matches);$('glory').textContent=fmt(d.total_glory);$('mph').textContent=fmt(d.matches_per_hour);$('eph').textContent=fmt(d.exp_per_hour);renderAccounts(d.accounts);renderLogs(d.logs);$('lastUpdate').textContent='Updated '+new Date().toLocaleTimeString();let p=d.create_meta||{},prog=d.create_progress||[];$('progressText').textContent=p.stage_text|| (d.creating?'Creation in progress…':'No creation task running.');let pct=Number(p.progress||0); if(!pct && p.total) pct=(Number(p.done||0)/Number(p.total))*100; if(!pct&&d.creating)pct=10; pct=Math.min(100,Math.max(0,pct)); $('progressBar').style.width=pct+'%'; $('progressPct').textContent=Math.round(pct)+'%'; $('output').textContent=(d.logs||[]).map(x=>typeof x==='object'?(x.time?'['+x.time+'] ':'')+(x.message||''):String(x)).join('\n') || 'Waiting for backend output…';}catch(e){setConnection(false);$('serverState').textContent='SERVER OFFLINE';$('lastUpdate').textContent=e.message;}}
+async function createTeam(){let btn=event?.currentTarget;try{btn.disabled=true;let d=await api('/api/create_team',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({region:$('region').value,clan_id:$('clan').value,count:Number($('count').value)})});$('progressText').textContent=d.msg||d.error||'Request sent';await refreshAll();}catch(e){$('progressText').textContent='Error: '+e.message;}finally{btn.disabled=false;}}
+function printOutput(){const w=window.open('','_blank');w.document.write('<pre style=\"white-space:pre-wrap;font:13px monospace\">'+esc($('output').textContent)+'</pre>');w.print();}\nasync function clearLogs(){try{await api('/api/logs/clear',{method:'POST'});await refreshAll();}catch(e){alert(e.message)}}
+refreshAll();setInterval(refreshAll,3000);
+</script>
+</body>
+</html>

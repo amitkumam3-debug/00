@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: evo-glory-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py --autoload
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ZX24_HEX_KEY
+        sync: false
